@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dsdd66tq0t3ch"]
+
+[ext_resource type="Script" uid="uid://cg5qoaliqv4g1" path="res://scenes/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://6ewfxy7l4vgf" path="res://scenes/snake_segment.tscn" id="2_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://ukljrxviqv5t" path="res://assets/bg.png" id="3_tefeu"]
+[ext_resource type="PackedScene" uid="uid://jp2ext035uc2" path="res://scenes/hud.tscn" id="4_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://ciwlcyxpe3icd" path="res://assets/apple.png" id="5_tbgi4"]
+
+[node name="Main" type="Node" unique_id=652797569]
+script = ExtResource("1_jyhfs")
+snake_scene = ExtResource("2_tbgi4")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2070205178]
+position = Vector2(500, 550)
+texture = ExtResource("3_tefeu")
+
+[node name="Hud" parent="." unique_id=907922246 instance=ExtResource("4_o6xl0")]
+
+[node name="moveTimer" type="Timer" parent="." unique_id=1599592984]
+wait_time = 0.1
+
+[node name="Food" type="Sprite2D" parent="." unique_id=451680843]
+texture = ExtResource("5_tbgi4")
+offset = Vector2(25, 25)
+
+[connection signal="timeout" from="moveTimer" to="." method="_on_move_timer_timeout"]
